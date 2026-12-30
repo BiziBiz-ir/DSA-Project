@@ -41,11 +41,23 @@ bool Graph::removeEdge(int a, int b) {
 
 bool Graph::updateEdge(int /*a*/, int /*b*/, int /*cost*/) {
     // TODO: keep open/closed state; invalidate cache on real change.
-    return false;
+
 }
 
-bool Graph::closeEdge(int /*a*/, int /*b*/) {
+bool Graph::closeEdge(int a, int b) {
     // TODO: keep cost; invalidate cache on real change.
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    Edge* forwardEdge = findEdge(first, second);
+    Edge* backwardEdge = findEdge(second, first);
+    
+    if ((forwardEdge != nullptr ) and (backwardEdge != nullptr)) {
+        forwardEdge->closed = true;
+        backwardEdge->closed = true;
+        invalidateDijkstraCache();
+        return true;
+    }
     return false;
 }
 
