@@ -36,12 +36,56 @@ bool Graph::addEdge(int a, int b, int cost) {
 }
 
 bool Graph::removeEdge(int a, int b) {
-    return false;
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    if (first == nullptr or second == nullptr) {
+        return false;
+    }
+
+    Edge* forwardEdge = findEdge(first, second);
+    Edge* backwardEdge = findEdge(second, first);
+
+    if (forwardEdge == nullptr or backwardEdge == nullptr) {
+        return false;
+    }
+
+    first->edges.removeFirstIf([second](const Edge& edge) {
+    return edge.target == second;});
+    second->edges.removeFirstIf([first](const Edge& edge) {
+    return edge.target == first;});
+    invalidateDijkstraCache();
+    return true;
 }
 
-bool Graph::updateEdge(int /*a*/, int /*b*/, int /*cost*/) {
+bool Graph::updateEdge(int a, int b, int cost) {
     // TODO: keep open/closed state; invalidate cache on real change.
+    if (cost < 0) {
+        return false;
+    }
 
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    if (first == nullptr or second == nullptr) {
+        return false;
+    }
+
+    Edge* forwardEdge = findEdge(first, second);
+    Edge* backwardEdge = findEdge(second, first);
+
+    if (forwardEdge == nullptr or backwardEdge == nullptr) {
+        return false;
+    }
+
+    if (forwardEdge->cost == cost) {
+        return true;
+    }
+
+    forwardEdge->cost = cost;
+    backwardEdge->cost = cost;
+    invalidateDijkstraCache();
+    return true;
 }
 
 bool Graph::closeEdge(int a, int b) {
@@ -96,9 +140,8 @@ bool Graph::openEdge(int a, int b) {
     return true; 
 }
 
-bool Graph::hasNode(int /*number*/) const {
-    // TODO
-    return false;
+bool Graph::hasNode(int number) const {
+    return nodes_.find(number) != nullptr;
 }
 
 void Graph::printDfsOrder() {
@@ -110,10 +153,6 @@ void Graph::printDfsOrder() {
     }
     std::cout << start_->number;
     dfs(start_);
-
-
-    
-
 }
 
 void Graph::printFairMeetingNodes(const DynamicList<int>& /*participants*/) {
