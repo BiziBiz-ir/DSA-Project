@@ -35,6 +35,8 @@ private:
     void invalidateDijkstraCache();
 
 // TODO: private helpers (visited reset, distance computation).
+
+    void resetVisited(Node* node);
 };
 
 #endif

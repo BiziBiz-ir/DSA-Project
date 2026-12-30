@@ -33,6 +33,17 @@ bool Graph::hasNode(int /*number*/) const {
 
 void Graph::printDfsOrder() {
     // TODO: space-separated, one line; open edges only; independent runs.
+
+    if (start_ == nullptr) {
+        std::cout << "\n";
+        return;
+    }
+    std::cout << start_->number;
+    dfs(start_);
+
+
+    
+
 }
 
 void Graph::printFairMeetingNodes(const DynamicList<int>& /*participants*/) {
@@ -54,6 +65,26 @@ void Graph::invalidateDijkstraCache() {
     // TODO: bump graphVersion_; stale caches are detected lazily.
 }
 
-void Graph::dfs(Node* /*node*/) {
+void Graph::dfs(Node* node) {
     // TODO: skip closed edges; reset visited afterwards.
+    node->visited = true;
+    if (node != start_) {
+        std::cout << " " << node->number; 
+    }
+
+    for (auto* item = node->edges.head(); item != nullptr; item = item->next) {
+        if ((!item->value.closed) and (!item->value.target->visited)) {
+            dfs(item->value.target);
+        }
+    }
+}
+
+void  Graph::resetVisited(Node* node) {
+    node->visited = false;
+
+    for (auto* item = node->edges.head(); item != nullptr; item = item->next) {
+        if ((!item->value.closed) and (item->value.target->visited)) {
+            resetVisited(item->value.target);
+        }
+    }
 }
