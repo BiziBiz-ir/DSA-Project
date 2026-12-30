@@ -32,9 +32,8 @@ int main() {
         std::cin >> a >> b >> cost;
         graph.addEdge(a, b, cost);
     }
-
     // TODO: participant list (DynamicList<int>).
-
+    DynamicList<int> participants;
     std::string command;
     while (std::cin >> command) {
         if (command == "exit") {
@@ -45,25 +44,49 @@ int main() {
             int node;
             std::cin >> node;
             // TODO: validate, update participants, print result.
+            if(graph.hasNode(node) == false) { 
+                //ERROR
+            }else{
+                participants.pushBack(node);
+            }
+            
         } else if (command == "left") {
             int node;
             std::cin >> node;
             // TODO: validate, remove one occurrence, print result.
+            if(graph.hasNode(node) == false) { 
+                // ERROR
+            }else{
+                
+            }
+            
         } else if (command == "update") {
             int u = 0, v = 0, cost = 0;
             std::cin >> u >> v >> cost;
             // TODO: validate parsing; on success print result.
-            graph.updateEdge(u, v, cost);
+            if(graph.hasNode(u) && graph.hasNode(v)== false) { 
+                // ERROR
+            }
+            else
+                graph.updateEdge(u, v, cost);
         } else if (command == "close") {
             int u = 0, v = 0;
             std::cin >> u >> v;
             // TODO
-            graph.closeEdge(u, v);
+            if(graph.hasNode(u) && graph.hasNode(v) == false/* || graph.*/) { 
+                // ERROR
+            }
+            else
+                graph.closeEdge(u, v);
         } else if (command == "open") {
             int u = 0, v = 0;
             std::cin >> u >> v;
             // TODO
-            graph.openEdge(u, v);
+            if(graph.hasNode(u) && graph.hasNode(v) == false/* || graph.*/) { 
+                // ERROR
+            }
+            else
+                graph.openEdge(u, v);
         } else if (command == "mode") {
             std::string mode;
             std::cin >> mode;
