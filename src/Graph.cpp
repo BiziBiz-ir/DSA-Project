@@ -1,13 +1,41 @@
 #include "Graph.hpp"
 #include <iostream>
 
-bool Graph::addNode(int /*number*/) {
+bool Graph::addNode(int number) {
     // TODO: first node becomes start_; reject duplicates.
-    return false;
+    if (!nodes_.find(number)){
+        Node* node = new Node(number);
+        if (start_ == nullptr) {
+            start_ = node;
+        }
+        nodes_.insert(node);
+        return true;
+    }else {
+        return false;
+    }
 }
 
-bool Graph::addEdge(int /*a*/, int /*b*/, int /*cost*/) {
-    // TODO: validate input; store in both directions.
+bool Graph::addEdge(int a, int b, int cost) {
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    if ((a != b) and (cost >= 0) and
+    (first != nullptr) and (second != nullptr)) {
+        for (auto* item = first->edges.head(); item != nullptr; item = item->next) {
+            if (item->value.target == second) {
+                return false;
+            }
+        }
+        first->edges.pushBack(Edge{second, cost});
+        second->edges.pushBack(Edge{first, cost});
+        return true; 
+    }else {
+        return false;
+    }
+
+}
+
+bool Graph::removeEdge(int a, int b) {
     return false;
 }
 
@@ -86,5 +114,14 @@ void  Graph::resetVisited(Node* node) {
         if ((!item->value.closed) and (item->value.target->visited)) {
             resetVisited(item->value.target);
         }
+    }
+}
+
+Edge* findEdge(Node* a, Node* b) {
+    for(auto* item = a->edges.head(); item != nullptr; item = item->next) {
+        if (item->value.target = b) {
+            return &item->value;
+        }
+        return nullptr;
     }
 }

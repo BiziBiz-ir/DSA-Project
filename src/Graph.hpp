@@ -37,6 +37,7 @@ private:
 // TODO: private helpers (visited reset, distance computation).
 
     void resetVisited(Node* node);
+    Edge* findEdge(Node* a, Node* b);
 };
 
 #endif
