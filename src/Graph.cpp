@@ -49,21 +49,51 @@ bool Graph::closeEdge(int a, int b) {
     Node* first = nodes_.find(a);
     Node* second = nodes_.find(b);
 
+    if (first == nullptr or second == nullptr) {
+        return false;
+    }
+
     Edge* forwardEdge = findEdge(first, second);
     Edge* backwardEdge = findEdge(second, first);
     
-    if ((forwardEdge != nullptr ) and (backwardEdge != nullptr)) {
-        forwardEdge->closed = true;
-        backwardEdge->closed = true;
-        invalidateDijkstraCache();
+    if ((forwardEdge == nullptr ) or (backwardEdge == nullptr)) {
+        return false;
+    }
+
+    if (forwardEdge->closed) {
         return true;
     }
-    return false;
+
+    forwardEdge->closed = true;
+    backwardEdge->closed = true;
+    invalidateDijkstraCache();
+    return true; 
 }
 
-bool Graph::openEdge(int /*a*/, int /*b*/) {
+bool Graph::openEdge(int a, int b) {
     // TODO: keep cost; invalidate cache on real change.
-    return false;
+    Node* first = nodes_.find(a);
+    Node* second = nodes_.find(b);
+
+    if (first == nullptr or second == nullptr) {
+        return false;
+    }
+
+    Edge* forwardEdge = findEdge(first, second);
+    Edge* backwardEdge = findEdge(second, first);
+    
+    if ((forwardEdge == nullptr ) or (backwardEdge == nullptr)) {
+        return false;
+    }
+
+    if (!forwardEdge->closed) {
+        return true;
+    }
+
+    forwardEdge->closed = false;
+    backwardEdge->closed = false;
+    invalidateDijkstraCache();
+    return true; 
 }
 
 bool Graph::hasNode(int /*number*/) const {
