@@ -63,8 +63,7 @@ bool DynamicList<T>::isEmpty() const {
 
 template <typename T>
 typename DynamicList<T>::Item* DynamicList<T>::head() const {
-    // TODO
-    return nullptr;
+    return head_;
 }
 
 template <typename T>
