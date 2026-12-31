@@ -311,9 +311,9 @@ void Graph::distanceComputation(Node* node){
 
 Edge* Graph::findEdge(Node* a, Node* b) {
     for(auto* item = a->edges.head(); item != nullptr; item = item->next) {
-        if (item->value.target = b) {
+        if (item->value.target == b) {
             return &item->value;
         }
-        return nullptr;
     }
+    return nullptr;
 }
