@@ -23,8 +23,7 @@ public:
     void clear();
 
     // TODO: add any extra operations you need, for example:
-    void pushBack(const T& value);
-    int size() const;
+    //   void pushFront(const T& value);
     //   void popFront();
     //   template <typename Pred> bool removeFirstIf(Pred pred);
     // Removal must keep head_, tail_ and size_ correct.
@@ -59,8 +58,7 @@ int DynamicList<T>::size() const {
 
 template <typename T>
 bool DynamicList<T>::isEmpty() const {
-    // TODO
-    return true;
+    return head_ == nullptr;
 }
 
 template <typename T>
