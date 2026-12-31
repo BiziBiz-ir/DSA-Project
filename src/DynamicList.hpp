@@ -23,7 +23,7 @@ public:
     void clear();
 
     // TODO: add any extra operations you need, for example:
-    //   void pushFront(const T& value);
+      void pushBack(const T& value);
     //   void popFront();
     //   template <typename Pred> bool removeFirstIf(Pred pred);
     // Removal must keep head_, tail_ and size_ correct.
@@ -40,8 +40,15 @@ DynamicList<T>::~DynamicList() {
 }
 
 template <typename T>
-void DynamicList<T>::pushBack(const T& /*value*/) {
-    // TODO
+void DynamicList<T>::pushBack(const T& value) {
+    Item* item = new Item{value, nullptr};
+    if (tail_ == nullptr)
+        head_ = tail_ = item;
+    else{
+        tail_->next = item;
+        tail_ = item;
+    }
+    size_++;
 }
 
 template <typename T>
