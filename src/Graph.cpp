@@ -162,16 +162,20 @@ void Graph::printFairMeetingNodes(const DynamicList<int>& /*participants*/) {
 }
 
 void Graph::setFairMode() {
-    // TODO
+    alpha_ = 1.0;
 }
 
-bool Graph::setWeightedMode(double /*alpha*/) {
-    // TODO: alpha must be in [0, 1].
-    return false;
+bool Graph::setWeightedMode(double alpha) {
+    if (alpha < 0 or alpha > 1) {
+        return false;
+    }
+    alpha_ = alpha;
+    return true;
 }
 
 void Graph::invalidateDijkstraCache() {
     // TODO: bump graphVersion_; stale caches are detected lazily.
+    graphVersion_++;
 }
 
 void Graph::dfs(Node* node) {
