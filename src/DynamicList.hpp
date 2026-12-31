@@ -68,7 +68,14 @@ typename DynamicList<T>::Item* DynamicList<T>::head() const {
 
 template <typename T>
 void DynamicList<T>::clear() {
-    // TODO
+    while (head_ != nullptr)
+    {
+        Item *n = head_->next;
+        delete head_;
+        head_ = n;
+    }
+    tail_ = head_;
+    size_ = 0;
 }
 
 #endif
