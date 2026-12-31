@@ -34,10 +34,7 @@ public:
     int size_ = 0;
 };
 
-template <typename T>
-DynamicList<T>::~DynamicList() {
-    // TODO
-}
+template <typename T> DynamicList<T>::~DynamicList() { clear(); }
 
 template <typename T>
 void DynamicList<T>::pushBack(const T& value) {
