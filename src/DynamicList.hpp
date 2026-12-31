@@ -22,6 +22,10 @@ public:
     Item* head() const; 
     void clear();
 
+
+    template <typename Pred>
+    bool removeFirstIf(Pred pred);
+
     // TODO: add any extra operations you need, for example:
     //   void pushFront(const T& value);
     //   void popFront();
@@ -66,5 +70,12 @@ template <typename T>
 void DynamicList<T>::clear() {
     // TODO
 }
+
+template <typename T>
+template <typename Pred>
+bool DynamicList<T>::removeFirstIf(Pred pred) {
+    // TODO
+}
+
 
 #endif

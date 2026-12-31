@@ -33,7 +33,8 @@ int main() {
         graph.addEdge(a, b, cost);
     }
 
-    // TODO: participant list (DynamicList<int>).
+    // TODO: participant list (DynamicList<int>). -done
+    DynamicList<int> participant = DynamicList<int>();
 
     std::string command;
     while (std::cin >> command) {
@@ -45,15 +46,41 @@ int main() {
             int node;
             std::cin >> node;
             // TODO: validate, update participants, print result.
+            if(!graph.hasNode(node)) {
+                std::cerr << "Error: unknown cafe\n";
+                continue;
+            }
+            participant.pushBack(node);
+            graph.printFairMeetingNodes(participant);
+
         } else if (command == "left") {
             int node;
             std::cin >> node;
             // TODO: validate, remove one occurrence, print result.
+            if(!graph.hasNode(node)) {
+                std::cerr << "Error: unknown cafe\n";
+                continue;
+            }
+            bool foundParticipant = false;
+            for (auto* item = participant.head(); item != nullptr; item = item->next) {
+                if (item->value == node) {
+                    //participant.remove(node) this need remove function in DynamicList
+                    foundParticipant = true;
+                    break;
+                }
+            }
+            if (foundParticipant) {
+                    graph.printFairMeetingNodes(participant);
+                }else {
+                    std::cerr << "Error: unknown participant\n";
+                }
         } else if (command == "update") {
             int u = 0, v = 0, cost = 0;
             std::cin >> u >> v >> cost;
+            graph.updateEdge(u,v,cost);
             // TODO: validate parsing; on success print result.
-            graph.updateEdge(u, v, cost);
+            
+            
         } else if (command == "close") {
             int u = 0, v = 0;
             std::cin >> u >> v;
