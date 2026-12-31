@@ -33,8 +33,9 @@ private:
 
     void dfs(Node* node);
     void invalidateDijkstraCache();
-
-// TODO: private helpers (visited reset, distance computation).
+// TODO: private helpers (visited reset, distance computation). -done
+    void visitedReset(Node* start);
+    void distanceComputation(Node* node);
 
     void resetVisited(Node* node);
     Edge* findEdge(Node* a, Node* b);
