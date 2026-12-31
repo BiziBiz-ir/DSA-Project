@@ -37,7 +37,6 @@ private:
     void visitedReset(Node* start);
     void distanceComputation(Node* node);
 
-    void resetVisited(Node* node);
     Edge* findEdge(Node* a, Node* b);
 };
 

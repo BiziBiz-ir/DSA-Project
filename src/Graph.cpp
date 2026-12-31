@@ -259,26 +259,7 @@ void Graph::dfs(Node* node) {
             dfs(item->value.target);
         }
     }
-}
-
-void  Graph::resetVisited(Node* node) {
-    node->visited = false;
-
-    for (auto* item = node->edges.head(); item != nullptr; item = item->next) {
-        if ((!item->value.closed) and (item->value.target->visited)) {
-            resetVisited(item->value.target);
-        }
-    }
-}
-
-Edge* findEdge(Node* a, Node* b) {
-    for(auto* item = a->edges.head(); item != nullptr; item = item->next) {
-        if (item->value.target = b) {
-            return &item->value;
-        }
-        return nullptr;
-    }
-    visitedReset(node);
+    visitedReset(start_);
 }
 
 void Graph::visitedReset(Node* start){
@@ -326,4 +307,13 @@ void Graph::distanceComputation(Node* node){
     }    
     visitedReset(node);
     node->dijkstraCacheVersion = graphVersion_;
+}
+
+Edge* Graph::findEdge(Node* a, Node* b) {
+    for(auto* item = a->edges.head(); item != nullptr; item = item->next) {
+        if (item->value.target = b) {
+            return &item->value;
+        }
+        return nullptr;
+    }
 }
