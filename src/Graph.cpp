@@ -154,6 +154,7 @@ void Graph::printDfsOrder() {
     }
     std::cout << start_->number;
     dfs(start_);
+    visitedReset(start_);
 }
 
 void Graph::printFairMeetingNodes(const DynamicList<int>& participants) {
@@ -259,7 +260,7 @@ void Graph::dfs(Node* node) {
             dfs(item->value.target);
         }
     }
-    visitedReset(start_);
+    
 }
 
 void Graph::visitedReset(Node* start){
